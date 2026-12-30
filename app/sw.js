@@ -1,6 +1,6 @@
 /* RĂCOAREA — rețea întâi, cache doar fără rețea. Plăcile hărții nu se păstrează. Apache-2.0 — Alexio */
 'use strict';
-const CACHE='racoarea-58067ca5',CORE=["./", "index.html", "app.css", "core.js", "mod.js", "i18n.js", "manifest.webmanifest", "icon.svg", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"];
+const CACHE='racoarea-7d76d717',CORE=["./", "index.html", "app.css", "core.js", "mod.js", "i18n.js", "manifest.webmanifest", "icon.svg", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('racoarea-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
